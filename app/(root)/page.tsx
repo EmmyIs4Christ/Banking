@@ -1,25 +1,13 @@
 import HeaderBox from "@/components/HeaderBox";
 import RightSidebar from "@/components/RightSidebar";
 import TotalBalanceBox from "@/components/TotalBalanceBox";
+import { getCurrentUser } from "@/lib/actions/auth.actions";
 import React from "react";
 
-function Home() {
-  const loggedIn = {
-    $id: "string",
-    email: "string@gmail.com",
-    userId: "string",
-    dwollaCustomerUrl: "string",
-    dwollaCustomerId: "string",
-    firstName: "GIHU",
-    lastName: "IG ",
-    name: "string",
-    address1: "string",
-    city: "string",
-    state: "string",
-    postalCode: "string",
-    dateOfBirth: "string",
-    ssn: "",
-  };
+async function Home() {
+  
+   const loggedIn = await getCurrentUser();
+
   return (
     <section className="home">
       <div className="home-content">
@@ -39,19 +27,26 @@ function Home() {
         RECENT TRANSACTOIONS
       </div>
       <RightSidebar
-        user={loggedIn}
+        user={loggedIn!}
         banks={[
           {
-            appwriteItemId: "j",
-            name: "New user",
-            mask: "123",
-            currentBalance: "1290",
-          },
-          {
-            appwriteItemId: "j",
-            name: "New user",
-            mask: "123",
-            currentBalance: "1290",
+            currentBalance: 399.39,
+            $id: "12",
+            accountId: "1",
+            bankId: "2",
+            accessToken: "2",
+            fundingSourceUrl: "url",
+            userId: "dbj",
+            shareableId: "uw",
+            id: "we",
+            availableBalance: 20,
+            officialName: "we",
+            mask: "we",
+            institutionId: 'sting',
+            name: 'Gihu',
+            type: 'sting',
+            subtype: 'sting',
+            appwriteItemId: 'sting',
           },
         ]}
         transactions={[]}

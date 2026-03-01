@@ -1,28 +1,16 @@
 import MobileNav from "@/components/MobileNav";
 import SideBar from "@/components/SideBar";
+import { getCurrentUser } from "@/lib/actions/auth.actions";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const loggedIn = {
-    $id: "string",
-    email: "string",
-    userId: "string",
-    dwollaCustomerUrl: "string",
-    dwollaCustomerId: "string",
-    firstName: "GIHU",
-    lastName: "IG ",
-    name: "string",
-    address1: "string",
-    city: "string",
-    state: "string",
-    postalCode: "string",
-    dateOfBirth: "string",
-    ssn: "",
-  };
+  const loggedIn = await getCurrentUser();
+  if (!loggedIn) redirect('/sign-in');
   return (
     <main className="flex h-screen w-full font-inter">
       <SideBar user={loggedIn} />
